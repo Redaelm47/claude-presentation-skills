@@ -47,3 +47,5 @@ is reserved for the "optional" role (masks), never for emphasis.
   white-on-white: "+" circle, token row, chips) and **verify the `:root`
   block was actually replaced** (a silently-failed multiline replace leaves
   white ink: check `--ink` before assembling).
+
+Slide numbers: leave `<div class="pageno"></div>` empty; the runtime writes "07 / 22".

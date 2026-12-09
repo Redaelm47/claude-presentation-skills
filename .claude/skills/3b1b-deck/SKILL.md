@@ -7,7 +7,7 @@ description: 3Blue1Brown theme for the presentation skill; pure black, CMU Serif
 
 **Full process: follow `.claude/skills/presentation/SKILL.md`.** This file only
 describes the style. Canonical implementation: `reference/deck-template.html`
-(placeholders `/*FONTS*/`, `{{EQ...}}`, `{{W1..3}}`, `{{PAR}}`).
+(its example slides use `{{EQ...}}`, `{{W1..3}}`, `{{PAR}}`).
 
 ## Ground truth (do not improvise)
 
@@ -60,3 +60,5 @@ fill + black text (`.d-lab.w`).
 `fonts/fonts.manifest.json`: CMU Serif roman/bold/italic (package `fonts-cmu`,
 `apt-get install fonts-cmu` if missing). Embed via the presentation skill's
 `mkfonts.js`. Also install them into `~/.fonts` for rendering the visuals.
+
+Slide numbers: leave `<div class="pageno"></div>` empty; the runtime writes "07 / 22".

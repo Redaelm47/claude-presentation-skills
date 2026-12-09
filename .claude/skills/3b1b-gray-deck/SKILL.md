@@ -39,3 +39,5 @@ chapter cards, sequence + arcs motif).
 - Highlighted root box: white, dark label (`.d-lab.w`).
 - Equations: Q `RGB{88,196,221}`, K `RGB{92,208,179}`, V `RGB{252,98,85}`;
   soft red fills `rgba(252,98,85,.10)`.
+
+Slide numbers: leave `<div class="pageno"></div>` empty; the runtime writes "07 / 22".
