@@ -1,0 +1,165 @@
+<!-- Metropolis layout library. Copy a <section> into slides.html and replace the content.
+     Every layout here builds cleanly with deck.py (no overflow, no overlap).
+     Footer: {{FOOTER}} + an empty <span class="snum"></span>, numbered at runtime.
+     Notes: one <aside class="notes"> per slide; <span class="cue"> for stage directions. -->
+
+<!-- L1 · text + diagram: the default content slide -->
+<section class="slide">
+  <div class="pad">
+    <div class="col-text">
+      <div class="kicker">Section · topic</div>
+      <h2 class="title">Title that says what<br><span class="accent">the figure shows</span></h2>
+      <div class="rule"></div>
+      <ul class="points">
+        <li><b>Key term</b> followed by a short explanation.</li>
+        <li>A plain sentence with the <b>important word</b> in bold.</li>
+        <li><b>At most four bullets.</b> Details go in the notes.</li>
+      </ul>
+    </div>
+    <div class="col-fig">
+      <svg viewBox="0 0 540 300" role="img" aria-label="Three steps from input to output">
+        <rect x="20" y="110" width="140" height="64" rx="8" class="d-box"/>
+        <text x="90" y="148" text-anchor="middle" class="d-lab">Input</text>
+        <rect x="200" y="110" width="140" height="64" rx="8" class="d-attn"/>
+        <text x="270" y="148" text-anchor="middle" class="d-lab b">Step</text>
+        <rect x="380" y="110" width="140" height="64" rx="8" class="d-ffn"/>
+        <text x="450" y="148" text-anchor="middle" class="d-lab">Output</text>
+        <line x1="160" y1="142" x2="194" y2="142" class="fl" marker-end="url(#ah)"/>
+        <line x1="340" y1="142" x2="374" y2="142" class="fl o" marker-end="url(#ahO)"/>
+        <text x="270" y="240" text-anchor="middle" class="d-cap">caption of the diagram</text>
+      </svg>
+    </div>
+  </div>
+  <div class="foot"><span>{{FOOTER}}</span><span class="snum"></span></div>
+  <aside class="notes"><p>What the speaker says on this slide. <span class="cue">point at the orange box</span></p></aside>
+</section>
+
+<!-- L2 · text + chart from data (charts/<name>.json) -->
+<section class="slide">
+  <div class="pad">
+    <div class="col-text">
+      <div class="kicker">Results</div>
+      <h2 class="title">Option C is the only one<br><span class="accent">under the target</span></h2>
+      <div class="rule"></div>
+      <ul class="points">
+        <li><b>Read the chart first</b>: what is measured, and in which unit.</li>
+        <li><b>Then the meaning</b>: one sentence.</li>
+      </ul>
+    </div>
+    <div class="col-fig">{{CHART:example}}</div>
+  </div>
+  <div class="foot"><span>{{FOOTER}}</span><span class="snum"></span></div>
+  <aside class="notes"><p>The chart shows … <span class="cue">point at the dashed line</span></p></aside>
+</section>
+
+<!-- L3 · text + table, with a note under the table -->
+<section class="slide">
+  <div class="pad">
+    <div class="col-text">
+      <div class="kicker">Comparison</div>
+      <h2 class="title">Three options<br><span class="accent">side by side</span></h2>
+      <div class="rule"></div>
+      <ul class="points">
+        <li><b>The highlighted row</b> is the one we keep.</li>
+        <li><b>Units</b> are in the column headers.</li>
+      </ul>
+    </div>
+    <div class="col-fig">
+      <div class="cardwrap">
+        <table class="cmp">
+          <thead><tr><th>Option</th><th>Cost / 1000</th><th>Quality</th></tr></thead>
+          <tbody>
+            <tr><td>Option A</td><td>2.71 €</td><td>100 %</td></tr>
+            <tr><td>Option B <span class="muted">(batch)</span></td><td>1.35 €</td><td>100 %</td></tr>
+            <tr class="win"><td>Option C</td><td class="hi">0.66 €</td><td class="hi">96.7 %</td></tr>
+          </tbody>
+        </table>
+        <p class="tnote">Prices of December 2026, on-demand. Source: provider price pages.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>{{FOOTER}}</span><span class="snum"></span></div>
+  <aside class="notes"><p>…</p></aside>
+</section>
+
+<!-- L4 · big numbers: two or three figures the audience must remember -->
+<section class="slide">
+  <div class="pad single">
+    <div class="col-text">
+      <div class="kicker">In numbers</div>
+      <h2 class="title">Three figures to remember</h2>
+      <div class="rule"></div>
+      <div class="bignum" style="margin-top:44px">
+        <div class="cell"><div class="n">19 %</div><div class="l">break-even, on-demand</div></div>
+        <div class="cell"><div class="n">6 %</div><div class="l">break-even, spot</div></div>
+        <div class="cell"><div class="n">37.6 s</div><div class="l">per page on a T4</div></div>
+      </div>
+      <p class="src" style="margin-top:34px">Source: our measurements, 2026.</p>
+    </div>
+  </div>
+  <div class="foot"><span>{{FOOTER}}</span><span class="snum"></span></div>
+  <aside class="notes"><p>…</p></aside>
+</section>
+
+<!-- L5 · formula in HTML (no MathJax needed for a fraction); for real LaTeX use {{EQ:name}} -->
+<section class="slide">
+  <div class="pad single">
+    <div class="col-text">
+      <div class="kicker">The model</div>
+      <h2 class="title">When self-hosting <span class="accent">pays off</span></h2>
+      <div class="rule"></div>
+      <div class="formula" style="margin:40px auto 30px">
+        <span>u*</span><span class="op">=</span>
+        <span class="frac"><span>price of the GPU per hour</span><span class="den">requests per hour at full load × API price</span></span>
+      </div>
+      <p class="tnote">u* is the share of hours the GPU must be busy for both options to cost the same.</p>
+    </div>
+  </div>
+  <div class="foot"><span>{{FOOTER}}</span><span class="snum"></span></div>
+  <aside class="notes"><p>…</p></aside>
+</section>
+
+<!-- L6 · single column, text only (takeaway, conclusion) -->
+<section class="slide">
+  <div class="pad single">
+    <div class="col-text">
+      <div class="kicker">Takeaway</div>
+      <h2 class="title">One sentence the audience <span class="accent">should remember</span></h2>
+      <div class="rule"></div>
+      <ul class="points">
+        <li><b>Why it matters</b> for the audience.</li>
+        <li><b>What is still open</b>, said honestly.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>{{FOOTER}}</span><span class="snum"></span></div>
+  <aside class="notes"><p>…</p></aside>
+</section>
+
+<!-- L7 · text + code -->
+<section class="slide">
+  <div class="pad">
+    <div class="col-text">
+      <div class="kicker">Method</div>
+      <h2 class="title">One command<br><span class="accent">per measure</span></h2>
+      <div class="rule"></div>
+      <ul class="points">
+        <li><b>Each run</b> writes one JSON record.</li>
+        <li>The figures are rebuilt from the records with <code>make report</code>.</li>
+      </ul>
+    </div>
+    <div class="col-fig">
+      <pre class="formula" style="font-size:17px; line-height:1.6; display:block; width:100%; white-space:pre"><code style="background:none; padding:0">$ k6 run load.js --vus 8
+$ python -m src.cost.report
+  audio  break-even 19 %
+  vision break-even 36 %</code></pre>
+    </div>
+  </div>
+  <div class="foot"><span>{{FOOTER}}</span><span class="snum"></span></div>
+  <aside class="notes"><p>…</p></aside>
+</section>
+
+<!-- L8 · full-bleed visual (cover, section, end): canvases/<name>.html rendered to a PNG -->
+<section class="slide bleed"><img src="{{IMG:section-1}}" alt="Section 01: Method">
+  <aside class="notes"><p>…</p></aside>
+</section>
