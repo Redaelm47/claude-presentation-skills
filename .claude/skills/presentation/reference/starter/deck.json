@@ -1,0 +1,10 @@
+{
+  "theme": "metropolis-deck",
+  "title": "Title of the talk",
+  "author": "First Last",
+  "lang": "en",
+  "footer": "Short title · Course or venue 2026",
+  "minutes": 10,
+  "wpm": 130,
+  "speakers": {}
+}

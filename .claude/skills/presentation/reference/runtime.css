@@ -1,0 +1,42 @@
+/* ==== deck runtime: shared by every theme, injected by deck.py ==== */
+/* speaker notes never show on the slide, on screen or in print */
+.slide aside.notes{display:none !important;}
+
+/* ?static (also ?qa): no transitions, so screenshots never catch a half-faded slide */
+html.static *, html.static *::before, html.static *::after{transition:none !important; animation:none !important;}
+html.static #nav, html.static #hint, html.static #progress{display:none !important;}
+
+/* ?sheet: contact sheet, every slide on one page (4 columns, 1/4 scale) */
+html.sheet, html.sheet body{height:auto; overflow:visible; background:#fff;}
+html.sheet #nav, html.sheet #hint, html.sheet #progress{display:none !important;}
+html.sheet #stage{position:static; transform:none; width:auto; height:auto; display:grid;
+  grid-template-columns:repeat(4, 320px); gap:16px; padding:16px; counter-reset:sheet;}
+html.sheet .slide{position:relative; inset:auto; opacity:1 !important; visibility:visible !important;
+  zoom:.25; outline:4px solid #c9c9c9; counter-increment:sheet;}
+html.sheet .slide::after{content:counter(sheet, decimal-leading-zero); position:absolute; left:0; top:0; z-index:50;
+  padding:10px 24px; background:#d62828; color:#fff; font:700 64px/1 system-ui, sans-serif;}
+
+/* ==== chart classes used by charts.py; each theme maps the --chart-* variables ==== */
+.ch-cap{font-size:13px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; fill:var(--chart-muted, var(--mid, #8b9a9e));}
+.ch-lab{font-size:14px; font-weight:500; fill:var(--chart-ink2, var(--ink3, #5f7175));}
+.ch-lab.hi{font-weight:700; fill:var(--chart-ink, var(--ink, #23373b));}
+.ch-val{font-size:14px; font-weight:600; fill:var(--chart-ink2, var(--ink3, #5f7175));
+  paint-order:stroke; stroke:var(--chart-paper, var(--paper, #FAFAF8)); stroke-width:6px; stroke-linejoin:round;}
+.ch-val.hi{fill:var(--chart-accent-text, var(--deep, #c8690f)); font-weight:700;}
+.ch-tick{font-size:13px; fill:var(--chart-muted, var(--mid, #8b9a9e));}
+.ch-src{font-size:12.5px; fill:var(--chart-muted, var(--mid, #8b9a9e));}
+.ch-axis{stroke:var(--chart-ink, var(--ink, #23373b)); stroke-width:1.5; fill:none;}
+.ch-grid{stroke:var(--chart-grid, var(--light, #e4e6e2)); stroke-width:1.2; fill:none;}
+.ch-ref{stroke:var(--chart-ink, var(--ink, #23373b)); stroke-width:2; stroke-dasharray:7 5; fill:none;}
+.ch-reflab{font-size:13.5px; font-weight:700; fill:var(--chart-ink, var(--ink, #23373b));
+  paint-order:stroke; stroke:var(--chart-paper, var(--paper, #FAFAF8)); stroke-width:6px; stroke-linejoin:round;}
+.ch-bar{fill:var(--chart-c1, #c3ccce);}
+.ch-bar.hi{fill:var(--chart-accent, var(--orange, #EB811B));}
+.ch-s1{--c:var(--chart-c2, #5b7a80);} .ch-s2{--c:var(--chart-c1, #c3ccce);}
+.ch-s3{--c:var(--chart-c3, #1f77b4);} .ch-s4{--c:var(--chart-c4, #8b9a9e);}
+.ch-s0, .ch-shi{--c:var(--chart-accent, var(--orange, #EB811B));}
+.ch-line{fill:none; stroke:var(--c); stroke-width:3; stroke-linejoin:round; stroke-linecap:round;}
+.ch-dot{fill:var(--c);}
+.ch-sbar{fill:var(--c);}
+.ch-key{fill:var(--c);}
+.ch-illus{font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; fill:var(--chart-accent-text, var(--deep, #c8690f));}
