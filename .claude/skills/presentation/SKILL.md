@@ -136,8 +136,8 @@ points outside the axis range clipped (not flattened onto the edge), and the sou
 - **A simple fraction or product needs no LaTeX**: write it in HTML with the theme's
   `.formula` card and `.frac` / `.den` (see `layouts.html`, layout L5).
 - Real LaTeX: `equations.json` = `{"attn": "\\mathrm{softmax}(QK^T/\\sqrt{d_k})V"}` and
-  `{{EQ:attn}}` in the slide. `deck.py` compiles it with MathJax (Node + `mathjax@3`) once
-  and caches the SVG. Generate the JSON from code with `String.raw` or a Python raw string
+  `{{EQ:attn}}` in the slide. `deck.py` compiles it with MathJax once and caches the SVG
+  (Node, plus `npm i mathjax@3` run in the deck folder). Generate the JSON from code with `String.raw` or a Python raw string
   (`\;` gets swallowed otherwise).
 - SVG uses `currentColor`; key terms colored via `\textcolor[RGB]{r,g,b}{X}`.
 - **No accented text inside `\text{}`**: put annotations in HTML below the equation.

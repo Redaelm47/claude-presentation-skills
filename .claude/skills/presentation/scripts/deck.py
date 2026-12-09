@@ -385,7 +385,10 @@ def build_equations(d, build):
         out.mkdir(parents=True, exist_ok=True)
         tmp = out / "eqs.json"
         tmp.write_text(json.dumps({f"{k}.svg": v for k, v in eqs.items()}), encoding="utf-8")
-        r = subprocess.run([node, str(HERE / "tex2svg.js"), str(tmp), str(out)], capture_output=True, text=True)
+        # mathjax may be installed in the deck folder or the current folder (npm i mathjax@3)
+        paths = [os.environ.get("NODE_PATH", ""), str(d / "node_modules"), str(Path.cwd() / "node_modules")]
+        env = dict(os.environ, NODE_PATH=os.pathsep.join(p for p in paths if p))
+        r = subprocess.run([node, str(HERE / "tex2svg.js"), str(tmp), str(out)], capture_output=True, text=True, env=env)
         if r.returncode:
             die("tex2svg failed:\n" + r.stdout + r.stderr)
         stamp.write_text(h)
