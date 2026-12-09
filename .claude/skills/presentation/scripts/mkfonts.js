@@ -1,5 +1,5 @@
 // Usage: node mkfonts.js <fonts.manifest.json> <out.css>
-// Manifest: [{family, file, weight, style?}] — files relative to the manifest.
+// Manifest: [{family, file, weight, style?}], files relative to the manifest.
 const fs = require('fs'), path = require('path');
 const mf = process.argv[2], out = process.argv[3] || 'fonts.css.txt';
 const list = JSON.parse(fs.readFileSync(mf, 'utf8'));
