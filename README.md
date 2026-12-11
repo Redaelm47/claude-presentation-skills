@@ -5,8 +5,10 @@
 **Presentation skills for [Claude Code](https://claude.com/claude-code).**
 
 Ask for a deck, pick a theme, get a single-file 16:9 HTML presentation:
-real LaTeX equations, hand-tuned SVG diagrams, full-anatomy charts,
-keyboard navigation, and a pixel-perfect PDF export.
+real LaTeX equations, hand-tuned SVG diagrams, charts generated from your data,
+speaker notes with a speaker view, automatic layout checks, and a pixel-perfect
+PDF export (PPTX on request). Runs on Windows, macOS and Linux with Python and
+the Chrome or Edge you already have.
 
 [Themes](#themes) · [Quick start](#quick-start) · [Usage](#usage) · [How it works](#how-it-works) · [Layout](#repository-layout) · [Add a theme](#add-a-theme) · [License](#license)
 
@@ -52,17 +54,30 @@ Then, in Claude Code:
 
 > Make me a 15-slide presentation on X
 
-The `presentation` skill triggers, asks you to pick a theme (unless you name
-one: "3b1b style", "beamer look"), and builds the deck.
+The `presentation` skill triggers, asks what it needs (theme, language, length,
+speakers, formats to hand in), and builds the deck.
+
+Requirements: **Python 3.8+** and **a Chromium-based browser** (Chrome, Edge,
+Chromium). Check with `python .claude/skills/presentation/scripts/deck.py doctor`.
+Optional: `pip install fonttools python-pptx pymupdf` (smaller HTML, PPTX export,
+PDF metadata). Node.js is only needed for LaTeX equations (MathJax).
 
 ## Usage
 
-Every build produces:
+A deck is a small directory (`deck.json`, `slides.html`, `data/`, `charts/`,
+`canvases/`), started with `deck.py new talk/`. One command builds everything:
 
-- **`index.html`**: the whole deck as **one self-contained file** (fonts
-  embedded as base64, no server, no external requests). Open it in a browser.
-- **`assets/*.png`**: generated cover and section visuals.
-- **A PDF export**: one 16:9 page per slide, driven by the print CSS.
+```bash
+python .claude/skills/presentation/scripts/deck.py build talk/
+```
+
+- **`build/index.html`**: the whole deck as **one self-contained file** (fonts
+  subset and embedded, visuals embedded, no server, no external requests).
+- **`build/deck.pdf`**: one 16:9 page per slide, title and author in the metadata.
+- **`build/notes.md` + `notes.docx`**: the speaker notes, with the estimated time
+  per slide and per speaker. `--pptx` adds a PowerPoint file with the notes.
+- **`build/qa/`**: the automatic check report, one screenshot per slide and a
+  contact sheet of the whole deck.
 
 Navigation inside a deck:
 
@@ -71,8 +86,10 @@ Navigation inside a deck:
 | **→** / **Space** / click | Next slide |
 | **←** | Previous slide |
 | **F** | Fullscreen |
+| **S** | Speaker view (notes, cues, timers, next slide) |
 | **P** | Print / export to PDF |
 | URL `#8` | Deep link to slide 8 |
+| URL `?static` / `?sheet` | No transitions / all slides on one page |
 
 Manual PDF export from Chrome: **Ctrl/Cmd+P**, landscape, margins *None*,
 *Background graphics* checked.
@@ -81,26 +98,32 @@ Manual PDF export from Chrome: **Ctrl/Cmd+P**, landscape, margins *None*,
 
 The skill set is split into a **process** and **styles**:
 
-- **`presentation`** is the router and the shared production rules: deck
-  structure, minimal-text rules, SVG diagram standards (orthogonal routing,
-  contrast checks), chart anatomy, LaTeX compiled to SVG at build time
-  (MathJax), and a **mandatory visual QA loop**: every slide is screenshotted
-  and inspected before delivery, then iterated until zero defects.
+- **`presentation`** is the router and the shared production rules: the brief,
+  deck structure, writing rules, SVG diagram standards (orthogonal routing,
+  contrast), charts drawn from data files, LaTeX compiled to SVG at build time
+  (MathJax), speaker notes, and a **mandatory QA loop**: automatic checks
+  (overflow, overlaps, lines through labels, contrast, title length, dashes,
+  leftover placeholders), then every slide is screenshotted and inspected
+  before delivery, iterated until zero defects.
 - **Each theme** is a style card + a canonical `deck-template.html` (CSS,
   navigation, print layout, diagram primitives) + its fonts. The build copies
   the template and replaces the content, so every deck inherits the exact
   visual grammar of its theme.
 
-Build tooling (used by the skill, not by the viewer): Node.js with `mathjax@3`
-and `playwright-core` for headless rendering, screenshots and PDF export.
+Build tooling (used by the skill, not by the viewer): `deck.py` (Python standard
+library) drives the installed browser in headless mode for rendering, checks,
+screenshots and PDF. `charts.py` turns data into SVG charts. A shared runtime
+(`runtime.js`, `runtime.css`) gives every theme the same navigation, numbering
+and speaker view. Node.js with `mathjax@3` is only used for LaTeX.
 
 ## Repository layout
 
 ```
 .claude/skills/
 ├── presentation/            # the router: process, rules, build scripts
-│   └── scripts/             # mkfonts · tex2svg · render · qa · pdf
-├── metropolis-deck/         # one directory per theme:
+│   ├── scripts/             # deck.py · charts.py · checks.js (+ Node: tex2svg, render, qa, pdf)
+│   └── reference/           # runtime.js/.css · starter/ deck · recording.md
+├── metropolis-deck/         # one directory per theme (+ reference/layouts.html):
 ├── 3b1b-deck/               #   SKILL.md (style card)
 ├── 3b1b-light-deck/         #   reference/deck-template.html (canonical impl.)
 └── 3b1b-gray-deck/          #   fonts/ + fonts.manifest.json
@@ -110,7 +133,8 @@ docs/previews/               # theme preview images (this README)
 ## Add a theme
 
 Create `.claude/skills/<name>-deck/` following the theme contract (style
-`SKILL.md`, `reference/deck-template.html` with placeholders,
+`SKILL.md`, `reference/deck-template.html` with `/*FONTS*/` and the
+`<!--SLIDES:BEGIN-->` / `<!--SLIDES:END-->` markers, `--chart-*` colors,
 `reference/build-canvases-example.js`, `fonts/` + manifest), then register it
 in the router table of `.claude/skills/presentation/SKILL.md`.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the details.

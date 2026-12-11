@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Section visual. {{SLIDE:section-1}} becomes the number of the slide that shows this image,
+     so the "05 / 22" stays right when slides are added or removed. -->
+<html><head><meta charset="utf-8"><style>
+/*FONTS*/
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{font-family:'Fira Sans',system-ui,sans-serif;color:#23373b;background:#FAFAF8;position:relative}
+.kicker{font-size:26px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#EB811B}
+.mut{font-size:22px;font-weight:600;letter-spacing:2.6px;text-transform:uppercase;color:#7d8c90}
+.sq{display:inline-block;width:14px;height:14px;background:#EB811B;margin-right:16px}
+.item{display:inline-flex;align-items:center;font-size:28px;font-weight:500;color:#4a5c60;margin-right:52px}
+</style></head><body>
+  <div class="qa-ok" style="position:absolute;right:60px;bottom:-160px;font-size:1000px;font-weight:700;line-height:1;color:rgba(35,55,59,.045)" aria-hidden="true">01</div>
+  <div style="position:absolute;left:110px;top:96px" class="mut">{{TITLE}}</div>
+  <div style="position:absolute;left:110px;top:380px;width:1150px">
+    <div class="kicker">Section 01</div>
+    <h1 style="font-size:124px;font-weight:600;line-height:1.08;letter-spacing:-1.2px;margin-top:30px">Method</h1>
+    <div style="width:520px;height:3px;background:#EB811B;margin-top:44px"></div>
+    <div style="margin-top:46px"><span class="item"><span class="sq"></span>Setup</span><span class="item"><span class="sq"></span>Measures</span></div>
+  </div>
+  <div style="position:absolute;right:110px;bottom:84px" class="mut">{{SLIDE:section-1}} / {{TOTAL}}</div>
+</body></html>

@@ -14,7 +14,8 @@ honors the theme contract:
 │   ├── *.ttf                           # the theme's fonts (freely licensed only)
 │   └── fonts.manifest.json             # [{family, file, weight, style?}]
 └── reference/
-    ├── deck-template.html              # canonical implementation, with /*FONTS*/ and {{EQ...}} placeholders
+    ├── deck-template.html              # canonical implementation (see below)
+    ├── layouts.html                    # optional: ready-made slide layouts
     └── build-canvases-example.js       # example generator for cover/separator visuals
 ```
 
@@ -22,8 +23,14 @@ honors the theme contract:
 2. `SKILL.md` must describe **only the style** (tokens, typography, slide grammar,
    chart rules, contrast pitfalls) and defer the process to
    `.claude/skills/presentation/SKILL.md`.
-3. Register the theme in the router table in `.claude/skills/presentation/SKILL.md`.
-4. Only include fonts with a free license (SIL OFL or similar) and keep the
+3. In `deck-template.html`: `/*FONTS*/` inside the `<style>`, the example slides
+   between `<!--SLIDES:BEGIN-->` and `<!--SLIDES:END-->` (deck.py replaces them
+   with the user's slides), the `--chart-*` variables in `:root` (chart colors),
+   empty slide numbers (`.snum` or `.pageno`), and the shared runtime as the
+   `<script>` (a copy of `presentation/reference/runtime.js`; deck.py injects
+   the current one anyway).
+4. Register the theme in the router table in `.claude/skills/presentation/SKILL.md`.
+5. Only include fonts with a free license (SIL OFL or similar) and keep the
    `fonts.manifest.json` accurate.
 
 ## Pull requests
@@ -31,5 +38,6 @@ honors the theme contract:
 - Keep PRs focused (one theme or one fix per PR).
 - For visual changes, include before/after screenshots of at least one
   rendered slide per affected theme.
-- Run a deck build end to end before submitting: fonts embedded, no leftover
-  `{{...}}` placeholders, PDF export produces one page per slide.
+- Run a deck build end to end before submitting: `deck.py new` then
+  `deck.py build` with your theme must end with zero errors in the checks, and
+  the PDF must have one page per slide.

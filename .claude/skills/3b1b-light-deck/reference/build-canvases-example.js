@@ -1,5 +1,8 @@
-// 3b1b chapter cards v2 — true manim frames: pure black, CMU Serif centered,
+// 3b1b chapter cards v2, true manim frames: pure black, CMU Serif centered,
 // yellow hand-drawn underline, one sparse motif. Palette from 3b1b/videos config.
+// Tokens filled by deck.py when it renders canvases/*.html: /*FONTS*/ (the theme fonts, so nothing
+// has to be installed), {{TOTAL}} and {{SLIDE:<file name>}} (the slide that shows this visual).
+// Page numbers are never typed: they follow the deck when slides move.
 const fs = require('fs');
 const path = require('path');
 
@@ -9,6 +12,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const C = { ink:'#000', sub:'#444444', muted:'#888888', blue:'#1C758A', yellow:'#E8C11C', teal:'#49A88F' };
 
 const CSS = `
+/*FONTS*/
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1920px;height:1080px;overflow:hidden}
 body{font-family:'CMU Serif',Georgia,serif;color:${C.ink};background:#fff;position:relative;
@@ -54,17 +58,17 @@ function cover() {
   <p style="margin-top:46px;font-size:33px;color:${C.sub}">Vaswani · Shazeer · Parmar · Uszkoreit · Jones · Gomez · Kaiser · Polosukhin</p>
   <p style="margin-top:14px;font-size:26px;color:${C.muted}">Google Brain · Google Research · University of Toronto</p>
   <div style="margin-top:60px">${arcs()}</div>
-  <div class="corner" style="right:70px;bottom:52px">01 / 20</div>`);
+  <div class="corner" style="right:70px;bottom:52px">{{SLIDE:cover}} / {{TOTAL}}</div>`);
 }
 
-function separator(num, title, sub, pageno) {
+function separator(id, num, title, sub) {
   return page(`
   <div class="kick" style="margin-bottom:40px">Partie ${num}</div>
   <h1 style="font-size:170px;font-weight:400;line-height:1.1">${title}</h1>
   <div style="margin-top:30px">${uline(Math.min(1300, 90 + title.replace(/<[^>]+>/g,'').length * 62), 6)}</div>
   <p style="margin-top:52px;font-size:34px;color:${C.sub};font-style:italic">${sub}</p>
   <div class="corner" style="left:70px;bottom:52px">ATTENTION IS ALL YOU NEED · VASWANI ET AL. 2017</div>
-  <div class="corner" style="right:70px;bottom:52px">${pageno} / 20</div>`);
+  <div class="corner" style="right:70px;bottom:52px">{{SLIDE:${id}}} / {{TOTAL}}</div>`);
 }
 
 function end() {
@@ -74,14 +78,14 @@ function end() {
   <p style="margin-top:56px;font-size:36px;color:${C.sub};font-style:italic">Questions &amp; discussion</p>
   <p style="margin-top:16px;font-size:26px;color:${C.muted}">arXiv:1706.03762 · NeurIPS 2017</p>
   <div style="margin-top:64px">${arcs()}</div>
-  <div class="corner" style="right:70px;bottom:52px">20 / 20</div>`);
+  <div class="corner" style="right:70px;bottom:52px">{{SLIDE:end}} / {{TOTAL}}</div>`);
 }
 
 const files = {
   'cover.html': cover(),
-  'section-architecture.html': separator('1', "The architecture", 'Encoder, decoder, and the mechanism that replaces recurrence', '05'),
-  'section-results.html': separator('3', 'Results', 'WMT 2014 · BLEU 28.4 &amp; 41.8 · a collapsed training cost', '13'),
-  'section-impact.html': separator('4', 'Impact', 'BERT, GPT, and the era of large language models', '16'),
+  'section-architecture.html': separator('section-architecture', '1', "The architecture", 'Encoder, decoder, and the mechanism that replaces recurrence'),
+  'section-results.html': separator('section-results', '3', 'Results', 'WMT 2014 · BLEU 28.4 &amp; 41.8 · a collapsed training cost'),
+  'section-impact.html': separator('section-impact', '4', 'Impact', 'BERT, GPT, and the era of large language models'),
   'end.html': end(),
 };
 for (const [name, html] of Object.entries(files)) {

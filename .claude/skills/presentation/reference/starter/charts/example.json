@@ -1,0 +1,9 @@
+{
+  "type": "hbar",
+  "data": "data/example.csv",
+  "caption": "p95 latency in ms, lower is better",
+  "format": "{:.0f} ms",
+  "highlight": "Option C",
+  "refs": [{"value": 300, "label": "target 300 ms"}],
+  "source": "replace with where the numbers come from"
+}

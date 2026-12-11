@@ -12,6 +12,10 @@
   --deep:#C78D46; --asoft:rgba(232,193,28,.15); --infosoft:rgba(28,117,138,.10);
   --field:#f0f0f0; --linestrong:#999999; --title:#000000; --ink2:#333333;
   --ink3:#555555; --muted:#777777; --amber:#C78D46; --ambersoft:rgba(199,141,70,.13);
+  /* charts (charts.py) */
+  --chart-c1:#bbbbbb; --chart-c2:#1C758A; --chart-c3:#699C52; --chart-c4:#555555;
+  --chart-accent:#CF5044; --chart-accent-text:#CF5044; --chart-ink:#000000; --chart-ink2:#555555;
+  --chart-muted:#555555; --chart-grid:#dddddd; --chart-paper:#ffffff;
   --stage-w:1280px; --stage-h:720px;
 }
 *{box-sizing:border-box; margin:0; padding:0;}
@@ -28,7 +32,7 @@ body{overflow:hidden;}
 .scn{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
   padding:30px 64px 40px; min-height:0; text-align:center;}
 .kick{font-size:14px; letter-spacing:.22em; text-transform:uppercase; color:#777; margin-bottom:10px;}
-.scn h2{font-size:42px; font-weight:400; color:#000; line-height:1.1;}
+.scn h2{font-size:42px; font-weight:400; color:#000; line-height:1.1; text-wrap:balance;}
 .uline{display:block; margin:8px auto 4px;}
 .fig{flex:1; min-height:0; display:flex; align-items:center; justify-content:center; width:100%; margin-top:6px;}
 .fig svg{max-height:100%; width:auto; max-width:1060px;}
@@ -98,7 +102,7 @@ body:hover #hint{opacity:1;}
   .slide{position:relative; inset:auto; opacity:1 !important; visibility:visible !important;
     width:1280px; height:720px; page-break-after:always; break-after:page; transition:none;}
   .slide:last-child{page-break-after:auto;}
-  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  *{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
 }
 .slide{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 #defs-svg{position:absolute; width:0; height:0; overflow:hidden;}
@@ -120,6 +124,7 @@ body:hover #hint{opacity:1;}
 </svg>
 
 <div id="stage">
+<!--SLIDES:BEGIN-->
 
 <section class="slide bleed active"><img src="assets/cover.png" alt="Attention Is All You Need"></section>
 
@@ -166,7 +171,7 @@ body:hover #hint{opacity:1;}
       </svg></div>
     <p class="note">Calcul <b style="color:#1C758A">séquentiel</b> : h<sub>t</sub> attend h<sub>t−1</sub> · le signal se <b style="color:#E8C11C">dilue</b> avec la distance.</p>
   </div>
-  <div class="pageno">02 / 20</div>
+  <div class="pageno"></div>
 </section>
 
 <section class="slide">
@@ -211,7 +216,7 @@ body:hover #hint{opacity:1;}
       </svg></div>
     <p class="note">Récurrent : le chemin d'information croît en <b style="color:#1C758A">O(n)</b> · Self-attention : <b style="color:#E8C11C">un saut</b>, toujours.</p>
   </div>
-  <div class="pageno">03 / 20</div>
+  <div class="pageno"></div>
 </section>
 
 <section class="slide">
@@ -229,7 +234,7 @@ body:hover #hint{opacity:1;}
         </table></div></div>
     <p class="note">n = longueur de séquence · k = largeur du noyau · source : Vaswani et al. 2017, table 1.</p>
   </div>
-  <div class="pageno">04 / 20</div>
+  <div class="pageno"></div>
 </section>
 
 <section class="slide bleed"><img src="assets/section-architecture.png" alt="Partie 1 : architecture"></section>
@@ -309,7 +314,7 @@ body:hover #hint{opacity:1;}
       </svg></div>
     <p class="note"><b style="color:#1C758A">N = 6</b> couches de chaque côté · d<sub>model</sub> = <b style="color:#1C758A">512</b> · d<sub>ff</sub> = 2048.</p>
   </div>
-  <div class="pageno">06 / 20</div>
+  <div class="pageno"></div>
 </section>
 
 <section class="slide">
@@ -343,7 +348,7 @@ body:hover #hint{opacity:1;}
       </svg></div>
     <p class="note"><span class="eqinline">{{EQRES}}</span> : le signal d'origine circule <b style="color:#E8C11C">sans obstacle</b>.</p>
   </div>
-  <div class="pageno">07 / 20</div>
+  <div class="pageno"></div>
 </section>
 
 <section class="slide">
@@ -393,7 +398,7 @@ body:hover #hint{opacity:1;}
       </svg></div>
     <p class="note">Trois projections apprises : chaque mot devient une <b style="color:#1C758A">Query</b>, une <b style="color:#49A88F">Key</b> et une <b style="color:#E8C11C">Value</b>.</p>
   </div>
-  <div class="pageno">08 / 20</div>
+  <div class="pageno"></div>
 </section>
 
 <section class="slide">
@@ -411,7 +416,7 @@ body:hover #hint{opacity:1;}
     </div>
     <p class="note">softmax ligne par ligne : chaque sortie est un <b style="color:#E8C11C">mélange pondéré</b> de toute la séquence.</p>
   </div>
-  <div class="pageno">09 / 20</div>
+  <div class="pageno"></div>
 </section>
 
 <section class="slide">
@@ -451,7 +456,7 @@ body:hover #hint{opacity:1;}
       </svg></div>
     <p class="note">Sans l'échelle <b style="color:#1C758A">1/√d<sub>k</sub></b>, le softmax sature et les gradients s'évanouissent.</p>
   </div>
-  <div class="pageno">10 / 20</div>
+  <div class="pageno"></div>
 </section>
 
 <section class="slide">
@@ -509,7 +514,7 @@ body:hover #hint{opacity:1;}
       </svg></div>
     <p class="note"><b style="color:#E8C11C">h = 8</b> têtes en parallèle · d<sub>k</sub> = d<sub>v</sub> = <b style="color:#1C758A">64</b> · chaque tête apprend un sous-espace.</p>
   </div>
-  <div class="pageno">11 / 20</div>
+  <div class="pageno"></div>
 </section>
 
 <section class="slide">
@@ -531,7 +536,7 @@ body:hover #hint{opacity:1;}
       </svg></div>
     <p class="note">Longueurs d'onde en <b style="color:#E8C11C">progression géométrique</b> : l'ordre devient un signal.</p>
   </div>
-  <div class="pageno">12 / 20</div>
+  <div class="pageno"></div>
 </section>
 
 <section class="slide bleed"><img src="assets/section-results.png" alt="Partie 3 : résultats"></section>
@@ -578,7 +583,7 @@ body:hover #hint{opacity:1;}
       </svg></div>
     <p class="note"><b style="color:#E8C11C">28.4</b> en EN→DE et <b style="color:#E8C11C">41.8</b> en EN→FR : état de l'art · source : Vaswani et al. 2017, table 2 · échelle tronquée à 20.</p>
   </div>
-  <div class="pageno">14 / 20</div>
+  <div class="pageno"></div>
 </section>
 
 <section class="slide">
@@ -597,7 +602,7 @@ body:hover #hint{opacity:1;}
         </table></div></div>
     <p class="note">base : <b style="color:#1C758A">12 h</b> sur 8 GPU P100 · big : <b style="color:#1C758A">3,5 jours</b> · ≈ 10× moins de FLOPs que les SOTA.</p>
   </div>
-  <div class="pageno">15 / 20</div>
+  <div class="pageno"></div>
 </section>
 
 <section class="slide bleed"><img src="assets/section-impact.png" alt="Partie 4 : impact"></section>
@@ -638,7 +643,7 @@ body:hover #hint{opacity:1;}
       </svg></div>
     <p class="note">2018 : <b style="color:#1C758A">BERT</b> (encodeur seul) et <b style="color:#E8C11C">GPT</b> (décodeur seul) · le substrat commun du NLP.</p>
   </div>
-  <div class="pageno">17 / 20</div>
+  <div class="pageno"></div>
 </section>
 
 <section class="slide">
@@ -684,7 +689,7 @@ body:hover #hint{opacity:1;}
       </svg></div>
     <p class="note"><b style="color:#1C758A">213 M</b> → 340 M → <b style="color:#699C52">175 B</b> → ~10¹² : trois ordres de grandeur en six ans.</p>
   </div>
-  <div class="pageno">18 / 20</div>
+  <div class="pageno"></div>
 </section>
 
 <section class="slide">
@@ -708,53 +713,155 @@ body:hover #hint{opacity:1;}
       </svg></div>
     <p class="note">Coût <b style="color:#E8C11C">quadratique</b> en n · contexte borné · évalué surtout en traduction.</p>
   </div>
-  <div class="pageno">19 / 20</div>
+  <div class="pageno"></div>
 </section>
 
 <section class="slide bleed"><img src="assets/end.png" alt="Merci"></section>
 
+<!--SLIDES:END-->
 </div>
 
 <div id="progress"></div>
 <div id="nav">
-  <button id="prev" aria-label="Précédent">‹</button>
-  <span class="count"><span id="cur">1</span> / <span id="tot">20</span></span>
-  <button id="next" aria-label="Suivant">›</button>
+  <button id="prev" aria-label="Previous">‹</button>
+  <span class="count"><span id="cur">1</span> / <span id="tot"></span></span>
+  <button id="next" aria-label="Next">›</button>
 </div>
-<div id="hint">← → naviguer · F plein écran · P imprimer / PDF</div>
+<div id="hint"></div>
 
 <script>
+/* deck runtime: navigation, numbering, speaker notes, presenter view.
+   Shared by every theme. deck.py injects it in place of the template's <script>;
+   each template keeps an identical copy so it still works when opened on its own.
+   URL options: #8 (open slide 8) · ?static (no transitions) · ?sheet (contact sheet) */
 (function(){
-  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
-  var i = 0, N = slides.length;
-  document.getElementById('tot').textContent = N;
-  var stage = document.getElementById('stage');
-  function fit(){
-    var s = Math.min(window.innerWidth/1280, window.innerHeight/720);
-    stage.style.setProperty('--s', s);
-  }
-  function show(n){
-    i = Math.max(0, Math.min(N-1, n));
-    slides.forEach(function(sl,k){ sl.classList.toggle('active', k===i); });
-    document.getElementById('cur').textContent = i+1;
-    document.getElementById('progress').style.width = ((i)/(N-1)*100)+'%';
-    if(location.hash !== '#'+(i+1)) history.replaceState(null,'','#'+(i+1));
-  }
-  function next(){ show(i+1); } function prev(){ show(i-1); }
-  document.addEventListener('keydown', function(e){
-    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){ e.preventDefault(); next(); }
-    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); prev(); }
-    else if(e.key==='Home'){ show(0); } else if(e.key==='End'){ show(N-1); }
-    else if(e.key==='f'||e.key==='F'){ if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();} else {document.exitFullscreen&&document.exitFullscreen();} }
-    else if(e.key==='p'||e.key==='P'){ e.preventDefault(); window.print(); }
+  var Q = new URLSearchParams(location.search);
+  var root = document.documentElement;
+  if (Q.has('static') || Q.has('qa')) root.classList.add('static');
+  if (Q.has('sheet')) root.classList.add('static', 'sheet');
+
+  var UI = {
+    en:{prev:'Previous', next:'Next', hint:'← → navigate · F fullscreen · S speaker view · P print / PDF',
+        slide:'Slide', notes:'Notes', none:'(no notes)', upnext:'Next', end:'End of the deck', blocked:'Allow pop-ups to open the speaker view.'},
+    fr:{prev:'Précédent', next:'Suivant', hint:'← → naviguer · F plein écran · S vue orateur · P imprimer / PDF',
+        slide:'Diapositive', notes:'Notes', none:'(pas de notes)', upnext:'Suivante', end:'Fin de la présentation', blocked:'Autorisez les pop-ups pour ouvrir la vue orateur.'}
+  };
+  var T = UI[(root.lang || 'en').slice(0, 2).toLowerCase()] || UI.en;
+  var WPM = parseFloat((document.querySelector('meta[name="deck-wpm"]') || {}).content) || 130;
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('#stage > .slide'));
+  var N = slides.length, i = 0;
+  var pad = function(k){ return (k < 10 ? '0' : '') + k; };
+  var $ = function(id){ return document.getElementById(id); };
+
+  // numbering is computed, never typed: .snum -> "07", .pageno -> "07 / 22"
+  slides.forEach(function(sl, k){
+    sl.setAttribute('role', 'group');
+    sl.setAttribute('aria-roledescription', 'slide');
+    sl.setAttribute('aria-label', T.slide + ' ' + (k + 1) + ' / ' + N);
+    Array.prototype.forEach.call(sl.querySelectorAll('.snum'), function(e){ e.textContent = pad(k + 1); });
+    Array.prototype.forEach.call(sl.querySelectorAll('.pageno'), function(e){ e.textContent = pad(k + 1) + ' / ' + pad(N); });
   });
-  document.getElementById('next').addEventListener('click', next);
-  document.getElementById('prev').addEventListener('click', prev);
-  stage.addEventListener('click', function(e){ if(e.target.closest('#nav')) return; next(); });
+  if ($('tot')) $('tot').textContent = N;
+  if ($('prev')) $('prev').setAttribute('aria-label', T.prev);
+  if ($('next')) $('next').setAttribute('aria-label', T.next);
+  if ($('nav')) $('nav').setAttribute('aria-label', T.slide);
+  if ($('hint')) $('hint').textContent = T.hint;
+  if (root.classList.contains('sheet')) return;
+
+  var stage = $('stage');
+  function fit(){ stage.style.setProperty('--s', Math.min(window.innerWidth / 1280, window.innerHeight / 720)); }
+
+  // ---------- speaker notes ----------
+  function notesOf(k){ var a = slides[k] && slides[k].querySelector('aside.notes'); return a ? a.innerHTML.trim() : ''; }
+  function titleOf(k){
+    var sl = slides[k]; if (!sl) return T.end;
+    var h = sl.querySelector('h1, h2, h3');
+    if (h) { h = h.cloneNode(true); Array.prototype.forEach.call(h.querySelectorAll('br'), function(b){ b.replaceWith(' '); }); return h.textContent.replace(/\s+/g, ' ').trim(); }
+    var im = sl.querySelector('img[alt]'); return im ? im.alt : T.slide + ' ' + (k + 1);
+  }
+  function seconds(k){
+    var a = slides[k] && slides[k].querySelector('aside.notes'); if (!a) return 0;
+    var c = a.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll('.cue'), function(e){ e.remove(); });
+    var w = c.textContent.trim().split(/\s+/).filter(Boolean).length;
+    return Math.round(w / WPM * 60);
+  }
+  var pv = null, t0 = Date.now(), tSlide = Date.now();
+  var PV_CSS = 'body{margin:0;font:18px/1.5 system-ui,sans-serif;background:#1d1d1f;color:#eee;display:grid;grid-template-rows:auto 1fr auto;height:100vh}' +
+    'header,footer{padding:10px 20px;background:#2b2b2e;display:flex;gap:24px;align-items:baseline}' +
+    'header b{font-size:22px}.clock{margin-left:auto;font:600 28px/1 ui-monospace,monospace}' +
+    'main{padding:18px 26px;overflow:auto;font-size:24px;line-height:1.55}main p{margin:0 0 .7em}' +
+    '.cue{display:inline-block;background:#f4a52a;color:#111;font-size:16px;font-weight:700;padding:1px 8px;border-radius:4px;margin:0 4px}' +
+    '.sp{color:#f4a52a;font-weight:700}.dim{color:#999}';
+  function fmt(s){ s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + pad(s % 60); }
+  function shell(d){
+    d.open();
+    d.write('<!doctype html><html lang="' + (root.lang || 'en') + '"><head><meta charset="utf-8"><title>' + T.notes +
+      ' · ' + document.title + '</title><style>' + PV_CSS + '</style></head><body><header><span id="h"></span>' +
+      '<span class="clock" id="c"></span></header><main id="m"></main><footer id="f"></footer></body></html>');
+    d.close();
+  }
+  function paintInto(d){
+    var sp = slides[i].getAttribute('data-speaker');
+    d.getElementById('h').innerHTML = '<b>' + pad(i + 1) + ' / ' + pad(N) + '</b><span>' + titleOf(i) + '</span>' +
+      (sp ? '<span class="sp">' + sp + '</span>' : '') + '<span class="dim">≈ ' + fmt(seconds(i)) + '</span>';
+    d.getElementById('m').innerHTML = notesOf(i) || '<p class="dim">' + T.none + '</p>';
+    d.getElementById('f').innerHTML = '<span class="dim">' + T.upnext + '</span><span>' + titleOf(i + 1) + '</span>';
+  }
+  function paint(){ if (pv && !pv.closed) paintInto(pv.document); }
+  var timer = null;
+  function tick(){
+    if (!pv || pv.closed) { clearInterval(timer); timer = null; return; }
+    var c = pv.document.getElementById('c');
+    if (c) c.textContent = fmt((Date.now() - tSlide) / 1000) + '  ·  ' + fmt((Date.now() - t0) / 1000);
+  }
+  function presenter(){
+    if (pv && !pv.closed) { pv.focus(); return; }
+    pv = window.open('', 'deck-presenter', 'width=960,height=620');
+    if (!pv) { alert(T.blocked); return; }
+    shell(pv.document);
+    pv.document.addEventListener('keydown', key);
+    t0 = Date.now(); paint(); tick();
+    timer = timer || setInterval(tick, 1000);
+  }
+
+  // ---------- navigation ----------
+  function show(n){
+    var prev = i;
+    i = Math.max(0, Math.min(N - 1, n));
+    slides.forEach(function(sl, k){ sl.classList.toggle('active', k === i); sl.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+    if ($('cur')) $('cur').textContent = i + 1;
+    if ($('progress')) $('progress').style.width = (N > 1 ? i / (N - 1) * 100 : 100) + '%';
+    if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', location.search + '#' + (i + 1));
+    if (prev !== i) tSlide = Date.now();
+    paint();
+  }
+  function next(){ show(i + 1); } function prev(){ show(i - 1); }
+  function key(e){
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); prev(); }
+    else if (k === 'Home') show(0); else if (k === 'End') show(N - 1);
+    else if (k === 'f' || k === 'F') {
+      if (!document.fullscreenElement) { root.requestFullscreen && root.requestFullscreen(); }
+      else { document.exitFullscreen && document.exitFullscreen(); }
+    }
+    else if (k === 's' || k === 'S') { e.preventDefault(); presenter(); }
+    else if (k === 'p' || k === 'P') { e.preventDefault(); window.print(); }
+  }
+  document.addEventListener('keydown', key);
+  if ($('next')) $('next').addEventListener('click', next);
+  if ($('prev')) $('prev').addEventListener('click', prev);
+  stage.addEventListener('click', function(e){ if (e.target.closest('#nav, a, button')) return; next(); });
   window.addEventListener('resize', fit);
-  window.addEventListener('hashchange', function(){ var h=parseInt(location.hash.slice(1)); if(h) show(h-1); });
+  window.addEventListener('hashchange', function(){ var h = parseInt(location.hash.slice(1), 10); if (h) show(h - 1); });
+  window.addEventListener('beforeunload', function(){ if (pv && !pv.closed) pv.close(); });
+  // small API, for scripts and tests: deck.go(7), deck.speakerView(doc) paints the speaker view into a document
+  window.deck = {count: N, go: function(n){ show(n - 1); }, current: function(){ return i + 1; },
+    speakerView: function(d){ shell(d); paintInto(d); }};
   fit();
-  var start = parseInt((location.hash||'').slice(1)); show(start? start-1 : 0);
+  var start = parseInt((location.hash || '').slice(1), 10);
+  show(start ? start - 1 : 0);
 })();
 </script>
 </body>

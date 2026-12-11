@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- Cover visual, 1920x1080, rendered to a PNG by deck.py and embedded in the deck.
+     Tokens filled at build time: /*FONTS*/ {{TITLE}} {{AUTHOR}} {{TOTAL}} {{SLIDE:<visual name>}}.
+     Written for metropolis-deck: adapt colours and motif to the theme (see its build-canvases-example.js).
+     A long title must still fit: deck.py checks this page like a slide. -->
+<html><head><meta charset="utf-8"><style>
+/*FONTS*/
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{font-family:'Fira Sans',system-ui,sans-serif;color:#23373b;background:#FAFAF8;position:relative}
+.kicker{font-size:26px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#EB811B}
+.mut{font-size:22px;font-weight:600;letter-spacing:2.6px;text-transform:uppercase;color:#7d8c90}
+h1{font-size:112px;font-weight:600;line-height:1.08;letter-spacing:-1.5px;text-wrap:balance}
+</style></head><body>
+  <div style="position:absolute;left:110px;top:96px" class="kicker">Course · Project</div>
+  <div style="position:absolute;left:110px;top:300px;width:1080px">
+    <h1>{{TITLE}}</h1>
+    <div style="width:820px;height:3px;background:#EB811B;margin-top:46px"></div>
+    <p style="margin-top:44px;font-size:32px;line-height:1.5;color:#4a5c60">{{AUTHOR}}</p>
+  </div>
+  <svg style="position:absolute;right:150px;top:250px" width="560" height="560" viewBox="0 0 560 560" fill="none" aria-hidden="true">
+    <circle cx="280" cy="280" r="250" stroke="#e4e6e2" stroke-width="1.5"/>
+    <circle cx="280" cy="280" r="180" stroke="#e4e6e2" stroke-width="1.5"/>
+    <circle cx="280" cy="280" r="110" stroke="#e4e6e2" stroke-width="1.5"/>
+    <line x1="280" y1="280" x2="457" y2="103" stroke="#EB811B" stroke-width="2.5"/>
+    <line x1="280" y1="280" x2="100" y2="380" stroke="#5b7a80" stroke-width="1.3" opacity=".4"/>
+    <line x1="280" y1="280" x2="310" y2="100" stroke="#5b7a80" stroke-width="1.3" opacity=".4"/>
+    <rect x="449" y="95" width="16" height="16" fill="#EB811B"/>
+    <circle cx="100" cy="380" r="6" fill="#fff" stroke="#5b7a80" stroke-width="2.5"/>
+    <circle cx="310" cy="100" r="6" fill="#fff" stroke="#5b7a80" stroke-width="2.5"/>
+    <circle cx="280" cy="280" r="17" fill="#23373b"/>
+  </svg>
+  <div style="position:absolute;right:110px;bottom:84px" class="mut">01 / {{TOTAL}}</div>
+</body></html>

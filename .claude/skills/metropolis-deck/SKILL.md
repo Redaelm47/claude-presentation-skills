@@ -7,7 +7,10 @@ description: Metropolis theme for the presentation skill; the modern engineer's 
 
 **Full process: follow `.claude/skills/presentation/SKILL.md`.** This file only
 describes the style. Canonical implementation: `reference/deck-template.html`
-(placeholders `/*FONTS*/`, `{{EQ...}}`, `{{W1..3}}`, `{{PAR}}`).
+(its example slides use `{{EQ...}}`, `{{W1..3}}`, `{{PAR}}`; `deck.py` keeps only the theme
+shell around your own slides). **Ready-made layouts: `reference/layouts.html`** (text + diagram,
+text + chart, table with a note, big numbers, HTML formula, single column, code, full-bleed
+visual). Start from them rather than from the example deck.
 
 ## The tokens (do not improvise)
 
@@ -37,3 +40,6 @@ describes the style. Canonical implementation: `reference/deck-template.html`
 - Charts: neutral ramp `#c3ccce` → `#5b7a80` → orange for THE highlighted value.
 - Equations: `.formula` card (white background, `--light` rule, radius 4px, no shadow);
   key term in orange via `\textcolor[RGB]{235,129,27}{...}`.
+- Small text classes: `.tnote` (note under a table or figure), `.src` (source line), `.muted`
+  (secondary words inside a cell), `code` (inline code).
+- Slide numbers: leave `<span class="snum"></span>` empty; the runtime numbers the slides.

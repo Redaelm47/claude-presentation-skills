@@ -1,0 +1,56 @@
+<!-- slides.html: only the <section> elements, in order. deck.py adds everything else.
+     Placeholders: {{FOOTER}} {{TITLE}} {{AUTHOR}} {{TOTAL}} · {{IMG:name}} (canvases/name.html)
+     {{CHART:name}} (charts/name.json) · {{EQ:name}} (equations.json, needs Node).
+     Slide numbers are computed: leave <span class="snum"></span> empty.
+     One <aside class="notes"> per slide: what the speaker says. <span class="cue">…</span> marks
+     a stage direction ("point at the orange bar"), shown in the speaker view, not counted in the time.
+     More layouts: .claude/skills/<theme>/reference/layouts.html -->
+
+<section class="slide bleed"><img src="{{IMG:cover}}" alt="{{TITLE}}, {{AUTHOR}}">
+  <aside class="notes"><p>Hello, we are … Today we answer one question: …</p></aside>
+</section>
+
+<section class="slide">
+  <div class="pad">
+    <div class="col-text">
+      <div class="kicker">Context · the question</div>
+      <h2 class="title">What the slide shows,<br><span class="accent">in a few words</span></h2>
+      <div class="rule"></div>
+      <ul class="points">
+        <li><b>One idea per bullet</b>, short enough to read in two seconds.</li>
+        <li>A plain sentence works too, with the <b>key term</b> in bold.</li>
+        <li><b>Four bullets at most.</b> The rest goes in the notes.</li>
+      </ul>
+    </div>
+    <div class="col-fig">{{CHART:example}}</div>
+  </div>
+  <div class="foot"><span>{{FOOTER}}</span><span class="snum"></span></div>
+  <aside class="notes">
+    <p>Say what the chart shows before what it means. <span class="cue">point at the orange bar</span></p>
+    <p>Option C is the only one under the target.</p>
+  </aside>
+</section>
+
+<section class="slide bleed"><img src="{{IMG:section-1}}" alt="Section 01: Method">
+  <aside class="notes"><p>First part: how we measured.</p></aside>
+</section>
+
+<section class="slide">
+  <div class="pad single">
+    <div class="col-text">
+      <div class="kicker">Takeaway</div>
+      <h2 class="title">One sentence that the audience <span class="accent">should remember</span></h2>
+      <div class="rule"></div>
+      <ul class="points">
+        <li><b>Why it matters</b> for the audience.</li>
+        <li><b>What is still open</b>, said honestly.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>{{FOOTER}}</span><span class="snum"></span></div>
+  <aside class="notes"><p>To sum up, …</p></aside>
+</section>
+
+<section class="slide bleed"><img src="{{IMG:end}}" alt="Thank you. Questions?">
+  <aside class="notes"><p>Thank you. We are happy to take your questions.</p></aside>
+</section>

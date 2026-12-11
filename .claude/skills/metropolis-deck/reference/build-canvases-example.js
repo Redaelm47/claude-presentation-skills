@@ -1,4 +1,7 @@
-// Example canvases — Metropolis (beamer) visual language.
+// Example canvases: Metropolis (beamer) visual language.
+// Tokens filled by deck.py when it renders canvases/*.html: /*FONTS*/ (the theme fonts, so nothing
+// has to be installed), {{TOTAL}} and {{SLIDE:<file name>}} (the slide that shows this visual).
+// Page numbers are never typed: they follow the deck when slides move.
 // Flat, off-white, dark teal + orange, Fira Sans. 1920x1080 HTML pages -> PNG.
 const fs = require('fs');
 const path = require('path');
@@ -12,6 +15,7 @@ const C = {
 };
 
 const CSS = `
+/*FONTS*/
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1920px;height:1080px;overflow:hidden}
 body{font-family:'Fira Sans',system-ui,sans-serif;color:${C.ink};background:${C.bg};position:relative}
@@ -72,13 +76,13 @@ function cover() {
 
   <div style="position:absolute;right:120px;top:80px">${fan({w: 720, h: 880, qx: 120, qy: 430, keys})}</div>
   <div style="position:absolute;left:110px;bottom:84px" class="mut">Le papier fondateur du Transformer</div>
-  <div style="position:absolute;right:110px;bottom:84px" class="mut">01 / 20</div>`);
+  <div style="position:absolute;right:110px;bottom:84px" class="mut">{{SLIDE:cover}} / {{TOTAL}}</div>`);
 }
 
 // ============================================================ SEPARATORS
-function separator({ num, title, items, motif, pageno }) {
+function separator({ id, num, title, items, motif }) {
   return page(`
-  <div style="position:absolute;right:60px;bottom:-160px;font-size:1000px;font-weight:700;line-height:1;color:rgba(35,55,59,.045)">${num}</div>
+  <div class="qa-ok" aria-hidden="true" style="position:absolute;right:60px;bottom:-160px;font-size:1000px;font-weight:700;line-height:1;color:rgba(35,55,59,.045)">${num}</div>
   <div style="position:absolute;left:110px;top:96px" class="mut">Attention Is All You Need · Vaswani et al. 2017</div>
 
   <div style="position:absolute;left:110px;top:380px;width:1150px">
@@ -91,7 +95,7 @@ function separator({ num, title, items, motif, pageno }) {
   </div>
 
   <div style="position:absolute;right:130px;top:150px">${motif}</div>
-  <div style="position:absolute;right:110px;bottom:84px" class="mut">${pageno} / 20</div>`);
+  <div style="position:absolute;right:110px;bottom:84px" class="mut">{{SLIDE:${id}}} / {{TOTAL}}</div>`);
 }
 
 function motifArchitecture() {
@@ -171,7 +175,7 @@ function end() {
     <p style="margin-top:14px;font-size:24px;color:${C.muted}">arXiv:1706.03762 · NeurIPS 2017</p>
   </div>
   <div style="position:absolute;right:130px;top:210px">${fan({w: 640, h: 700, qx: 540, qy: 330, keys, seed: 11})}</div>
-  <div style="position:absolute;right:110px;bottom:84px" class="mut">20 / 20</div>`);
+  <div style="position:absolute;right:110px;bottom:84px" class="mut">{{SLIDE:end}} / {{TOTAL}}</div>`);
 }
 
 const files = {
@@ -179,17 +183,17 @@ const files = {
   'section-architecture.html': separator({
     num: '01', title: "The architecture Transformer",
     items: ['Encoder & decoder', 'Self-attention', 'Multi-head'],
-    motif: motifArchitecture(), pageno: '05',
+    motif: motifArchitecture(), id: 'section-architecture',
   }),
   'section-results.html': separator({
     num: '02', title: 'Results',
     items: ['WMT 2014', 'BLEU 28.4 & 41.8', "Coût d'entraînement"],
-    motif: motifResults(), pageno: '13',
+    motif: motifResults(), id: 'section-results',
   }),
   'section-impact.html': separator({
     num: '03', title: 'Impact',
     items: ['BERT', 'GPT', 'The LLM era'],
-    motif: motifImpact(), pageno: '16',
+    motif: motifImpact(), id: 'section-impact',
   }),
   'end.html': end(),
 };
